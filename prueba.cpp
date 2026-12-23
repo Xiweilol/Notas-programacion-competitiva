@@ -1,20 +1,47 @@
-// Autor: Mintwi
-// Fecha: 2026-04-21
-// No puedo con rate 1000 :( 
 #include <bits/stdc++.h>
-typedef long long ll;
+
 using namespace std;
 
-const ll mod = 1000000000 + 7;
+class Solution {
+public:
+    string removeDuplicateLetters(string s) {
+        //utilizando pila monotonica, metiendo a la pila cada lera, ahora necesitamos un diccionario qeu registre ultima posicion de cada letra, ahora cada que topamos una letra
+        map <char,int> pos;
+        stack <char> pila;
+        set <char> S;
+        for(int i = 0; i < s.size(); i++){
+            pos[s[i]] = i;
+        }
+
+        for(int i = 0; i < s.size(); i++){
+            if(S.count(s[i])){
+                continue;
+            }
+            //si no esta vacia, y que el elemento top de la pila es menor que el actual
+            while(!pila.empty() && s[i] < pila.top() && pos[pila.top()] > i){
+                S.erase(pila.top());
+                pila.pop();
+            }
+                pila.push(s[i]);
+                S.insert(s[i]);
+
+        }
+
+        string ans = "";
+
+        while(!pila.empty()){
+            ans += pila.top();
+            pila.pop();
+        }
+
+        reverse(ans.begin(),ans.end());
+
+        return ans;
+    }
+};
+
 int main(){
-    ios_base::sync_with_stdio(0);
-    cin.tie(0);
+    Solution s;
 
-    ll ans = 1000000 * 4 - 654321;
-
-    cout << 1000000000000000000 / an << "\n";
-    
-
-
-    return 0;
+    cout << s.removeDuplicateLetters("cbacdcbc");
 }
